@@ -1,0 +1,39 @@
+# ── Python / OS ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environment ────────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Model weights (downloaded at runtime into ./model/) ───────────────────────
+# Keep the folder but ignore the large binary files inside it.
+model/*.ckpt
+model/*.bin
+model/*.pt
+model/*.safetensors
+
+# ── Runtime artefacts ─────────────────────────────────────────────────────────
+cache/
+results/
+uploads/
+test_whisper_out/
+scratch/
+CRASH_LOG.txt
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+.env
+*.env
+
+# ── Editor / OS ───────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log

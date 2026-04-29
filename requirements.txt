@@ -1,0 +1,40 @@
+# NeuroAds — Python 3.12 compatible dependencies
+# Tested on Google Colab (Python 3.12) and local Python 3.12 environments.
+
+# Web framework
+flask==3.0.3
+flask-cors==4.0.1
+werkzeug==3.0.3
+
+# Data & numerics
+numpy==1.26.4
+pandas==2.2.2
+
+# Visualisation
+matplotlib==3.9.2
+plotly==5.22.0
+
+# HuggingFace
+huggingface_hub==0.23.4
+transformers==4.41.2
+
+# Deep learning  (CPU build — Colab auto-upgrades to CUDA build if GPU present)
+torch==2.3.1
+torchvision==0.18.1
+torchaudio==2.3.1
+
+# Video / audio
+moviepy==1.0.3
+opencv-python==4.10.0.84
+
+# Image
+Pillow==10.4.0
+
+# OCR (optional — for image-only mode)
+easyocr==1.7.1
+
+# TRIBE v2 dependency
+exca==0.1.7
+
+# TRIBE v2 itself (NOT on PyPI — install with the line below):
+# pip install "tribev2[plotting] @ git+https://github.com/facebookresearch/tribev2.git"
