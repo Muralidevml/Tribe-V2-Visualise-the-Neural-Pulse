@@ -7,8 +7,8 @@ flask-cors==4.0.1
 werkzeug==3.0.3
 
 # Data & numerics
-numpy==1.26.4
-pandas==2.2.2
+numpy>=1.24.0
+pandas>=2.0.0
 
 # Visualisation
 matplotlib==3.9.2
@@ -24,8 +24,8 @@ torchvision==0.18.1
 torchaudio==2.3.1
 
 # Video / audio
-moviepy==1.0.3
-opencv-python==4.10.0.84
+moviepy>=1.0.3
+opencv-python-headless>=4.8.0.0
 
 # Image
 Pillow==10.4.0
