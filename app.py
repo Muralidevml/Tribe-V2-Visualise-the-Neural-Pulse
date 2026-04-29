@@ -13,6 +13,7 @@ import traceback
 import threading
 import pathlib
 from pathlib import Path
+import shutil
 
 # ── PosixPath fix for checkpoint loading on Windows ───────────────────────────
 if sys.platform == "win32":
@@ -58,6 +59,23 @@ MODEL_FOLDER   = BASE_DIR / "model"          # Downloaded weights stored here pe
 
 for d in [UPLOAD_FOLDER, CACHE_FOLDER, RESULTS_FOLDER, MODEL_FOLDER]:
     d.mkdir(parents=True, exist_ok=True)
+
+# ── Startup Diagnostics ────────────────────────────────────────────────────────
+def _check_system():
+    print(f"[INFO] Working Directory: {BASE_DIR}")
+    # Check disk space
+    total, used, free = shutil.disk_usage(BASE_DIR)
+    free_gb = free // (2**30)
+    print(f"[INFO] Disk Space: {free_gb} GB free")
+    if free_gb < 5:
+        print("[WARN] Low disk space! Need at least 5GB for model and processing.")
+    
+    # Check for Drive mount
+    if "/content/drive" in str(BASE_DIR):
+        print("[CRITICAL] Running from Google Drive detected. This WILL cause [Errno 5] I/O errors.")
+        print("[CRITICAL] Please move the repo to /content/neuroads for stable performance.")
+
+_check_system()
 
 ALLOWED_VIDEO  = {"mp4", "mov", "avi", "mkv", "webm"}
 ALLOWED_AUDIO  = {"mp3", "wav", "ogg", "flac", "m4a"}
